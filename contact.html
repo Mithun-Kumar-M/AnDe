@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnDE - Contact Us</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #000000;
+      color: #EFECE3;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      background: #4A70A9;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-size: 1.8em;
+      color: #EFECE3;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      color: #EFECE3;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active {
+      color: #8FABD4;
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 100px 50px;
+      text-align: center;
+      background: linear-gradient(135deg, #000000, #1a1a1a);
+      min-height: 100vh;
+    }
+
+    #contact h1 {
+      color: #4A70A9;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    #contact h1::after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: #8FABD4;
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #8FABD4; }
+      to { box-shadow: 0 0 25px #8FABD4; }
+    }
+
+    #contact p {
+      color: #ccc;
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      text-align: left;
+    }
+
+    .contact-info h2 {
+      color: #8FABD4;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #EFECE3;
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #4A70A9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      color: #4A70A9;
+      font-size: 1.8em;
+      margin-right: 15px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #8FABD4;
+      transform: scale(1.2);
+    }
+
+    /* Contact Form */
+    form {
+      background: #111;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(74, 112, 169, 0.3);
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    form:hover {
+      box-shadow: 0 0 30px rgba(143, 173, 212, 0.6);
+    }
+
+    label {
+      display: block;
+      color: #8FABD4;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #4A70A9;
+      border-radius: 8px;
+      background: #0b0b0b;
+      color: #EFECE3;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      box-shadow: 0 0 15px #8FABD4;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button[type="submit"] {
+      background: #4A70A9;
+      color: #EFECE3;
+      font-weight: 700;
+      padding: 12px 25px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #8FABD4;
+      color: #000;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #4A70A9;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #8FABD4;
+      border-top: 1px solid #4A70A9;
+      margin-top: 70px;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 700px) {
+      #contact {
+        padding: 80px 25px;
+      }
+      form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">AnDE</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Whether you have a question, need help, or just want to connect — reach out to the AnDE team anytime.</p>
+
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>📍 Get in Touch</h2>
+        <p><strong>Address:</strong> AnDE Learning Hub, Tech City, India</p>
+        <p><strong>Email:</strong> <a href="mailto:support@ande.ai">support@ande.ai</a></p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form onsubmit="handleSubmit(event)">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="Your email">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 AnDE. All rights reserved. | Powered by AI & Development Education
+  </footer>
+
+  <script src="https://kit.fontawesome.com/a2e0bf0d3c.js" crossorigin="anonymous"></script>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thank you for reaching out! We'll get back to you shortly.");
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>

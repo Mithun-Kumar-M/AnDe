@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnDE - Home</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+    body { font-family:"Poppins", sans-serif; background:#000000; color:#EFECE3; }
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:20px 50px; background:rgba(0,0,0,0.95);
+      position:fixed; width:100%; top:0; z-index:1000;
+      border-bottom:2px solid #4A70A9; box-shadow:0 0 15px #4A70A9;
+    }
+    .logo { font-size:1.8em; font-weight:700; color:#8FABD4; text-shadow:0 0 10px #4A70A9; }
+    .nav-links { display:flex; gap:25px; align-items:center; }
+    .nav-links a {
+      text-decoration:none; color:#EFECE3; font-weight:500; transition:0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color:#8FABD4; text-shadow:0 0 10px #4A70A9;
+    }
+    .btn, .logout-btn {
+      background:#4A70A9; color:#EFECE3; padding:10px 20px;
+      border:none; border-radius:25px; cursor:pointer; font-weight:600;
+      transition:0.3s;
+    }
+    .btn:hover, .logout-btn:hover {
+      background:#8FABD4; box-shadow:0 0 20px #4A70A9; transform:scale(1.05);
+    }
+
+    /* Hero Section */
+    .hero {
+      height:100vh; display:flex; align-items:center; justify-content:space-between;
+      padding:130px 70px 70px;
+      background:linear-gradient(135deg, #000000 40%, #4A70A9 100%);
+      position:relative; overflow:hidden;
+    }
+    .hero-content { flex:1; max-width:550px; animation:fadeInUp 1s ease; }
+    .hero-content h1 {
+      font-size:3.2em; color:#8FABD4; text-shadow:0 0 20px #4A70A9; margin-bottom:15px;
+    }
+    .hero-content p {
+      font-size:1.1em; color:#EFECE3; margin-bottom:25px; line-height:1.6;
+    }
+    .hero-buttons { display:flex; gap:15px; flex-wrap:wrap; }
+    .hero-buttons .btn {
+      background:#4A70A9; color:#EFECE3; padding:12px 25px; border-radius:30px;
+      font-weight:600; transition:0.3s;
+    }
+    .hero-buttons .btn:hover {
+      background:#8FABD4; box-shadow:0 0 25px #4A70A9; transform:scale(1.05);
+    }
+    .signup-btn {
+      margin-top:20px;
+      background:transparent;
+      color:#8FABD4;
+      border:2px solid #4A70A9;
+      border-radius:30px;
+      padding:12px 30px;
+      font-weight:600;
+      transition:0.3s;
+    }
+    .signup-btn:hover {
+      background:#4A70A9; color:#EFECE3;
+      box-shadow:0 0 25px #4A70A9;
+      transform:scale(1.05);
+    }
+
+    /* Hero Right Side */
+    .hero-right {
+      flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+    }
+    .neon-box {
+      width:260px; height:260px; border-radius:20px;
+      background:rgba(20,20,20,0.8); border:2px solid #4A70A9;
+      box-shadow:0 0 30px #4A70A9; display:flex; align-items:center;
+      justify-content:center; flex-direction:column;
+      animation:float 5s ease-in-out infinite alternate;
+    }
+    .neon-circle {
+      width:80px; height:80px; border-radius:50%; border:3px solid #4A70A9;
+      box-shadow:0 0 25px #4A70A9 inset, 0 0 20px #8FABD4;
+      margin-bottom:20px; display:flex; align-items:center; justify-content:center;
+      font-size:2em; font-weight:bold; color:#EFECE3;
+    }
+    .neon-box span { color:#8FABD4; font-weight:600; letter-spacing:1px; }
+
+    /* Charts */
+    .chart-container {
+      display:flex; gap:40px; justify-content:center; align-items:center;
+      margin-top:20px; flex-wrap:wrap;
+    }
+    .chart {
+      width:150px; height:150px; border-radius:50%;
+      background:conic-gradient(#8FABD4 var(--percent), #1a1a1a 0);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 0 25px rgba(74,112,169,0.3); position:relative;
+    }
+    .chart::after {
+      content:""; width:100px; height:100px; background:#000000;
+      position:absolute; border-radius:50%;
+    }
+    .chart span {
+      position:absolute; font-size:1.1em; font-weight:600; color:#8FABD4;
+    }
+    .chart-title {
+      text-align:center; margin-top:10px; font-size:0.95em; color:#EFECE3;
+    }
+
+    /* Floating glow */
+    .floating-glow {
+      position:absolute; width:150px; height:150px; border-radius:50%;
+      background:#4A70A9; filter:blur(120px); opacity:0.15;
+      animation:float 6s infinite ease-in-out alternate;
+    }
+    .glow1 { top:20%; left:15%; }
+    .glow2 { bottom:15%; right:20%; }
+
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes float { from { transform:translateY(0); } to { transform:translateY(-25px); } }
+
+    /* Footer */
+    footer {
+      text-align:center; padding:20px;
+      background:rgba(0,0,0,0.9); border-top:2px solid #4A70A9; color:#EFECE3;
+      font-size:0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">AnDE</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn" onclick="window.open('ai.html', '_blank')">AI Chat</button>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="floating-glow glow1"></div>
+    <div class="floating-glow glow2"></div>
+
+    <div class="hero-content">
+      <h1>Welcome to AnDE</h1>
+      <p>AnDE is your intelligent companion for digital learning.  
+         Our AI-powered platform helps you master Cloud, Web, and AI technologies with interactive experiences.</p>
+
+      <div class="hero-buttons">
+        <button class="btn" onclick="window.location.href='courses.html'">Explore Courses</button>
+        <button class="btn" onclick="window.location.href='services.html'">Our Services</button>
+      </div>
+
+      <a href="contact.html"><button class="signup-btn">Sign Up For Free</button></a>
+    </div>
+
+    <div class="hero-right">
+      <div class="neon-box">
+        <div class="neon-circle">AI</div>
+        <span>Artificial Intelligence Hub</span>
+      </div>
+
+      <h3 style="color:#8FABD4; text-shadow:0 0 10px #4A70A9;">⏱ Time Analysis</h3>
+      <div class="chart-container">
+        <div>
+          <div class="chart" id="chart1" style="--percent: 75%;">
+            <span>0%</span>
+          </div>
+          <div class="chart-title">Learning Progress</div>
+        </div>
+        <div>
+          <div class="chart" id="chart2" style="--percent: 60%;">
+            <span>0%</span>
+          </div>
+          <div class="chart-title">Daily Activity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AnDE. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Animate pie charts
+    function animateChart(id, percent) {
+      let chart = document.getElementById(id);
+      let value = 0;
+      let interval = setInterval(() => {
+        value++;
+        chart.style.setProperty('--percent', value + '%');
+        chart.querySelector('span').textContent = value + '%';
+        if (value >= percent) clearInterval(interval);
+      }, 20);
+    }
+
+    animateChart('chart1', 75);
+    animateChart('chart2', 60);
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      alert("You have been logged out successfully!");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

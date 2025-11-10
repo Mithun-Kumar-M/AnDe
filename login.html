@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnDe - Login</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #EFECE3 0%, #8FABD4 60%, #4A70A9 100%);
+      color:#000;
+      display:flex; justify-content:center; align-items:center; height:100vh;
+      flex-direction:column;
+    }
+
+    .logo {
+      font-size:2.5em;
+      font-weight:700;
+      color:#4A70A9;
+      text-shadow:0 0 10px rgba(74,112,169,0.4);
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .login-container {
+      background:rgba(255,255,255,0.85);
+      border:2px solid #4A70A9;
+      border-radius:15px;
+      padding:40px; width:380px;
+      text-align:center;
+      box-shadow:0 0 25px rgba(74,112,169,0.3);
+    }
+
+    h1 {
+      color:#4A70A9;
+      margin-bottom:10px;
+      text-shadow:0 0 10px rgba(74,112,169,0.4);
+    }
+
+    p {
+      color:#333;
+      font-size:0.95em;
+      margin-bottom:25px;
+    }
+
+    .input-group { margin-bottom:20px; }
+
+    input {
+      width:100%;
+      padding:12px 15px;
+      border:1px solid #4A70A9;
+      border-radius:10px;
+      background:#EFECE3;
+      color:#000;
+      font-size:1em;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus {
+      box-shadow:0 0 15px rgba(74,112,169,0.5);
+      border-color:#4A70A9;
+    }
+
+    .btn {
+      width:100%;
+      background:#4A70A9;
+      color:#EFECE3;
+      border:none;
+      border-radius:10px;
+      padding:12px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1em;
+    }
+
+    .btn:hover {
+      background:#8FABD4;
+      color:#000;
+      box-shadow:0 0 20px rgba(74,112,169,0.4);
+      transform:scale(1.03);
+    }
+
+    .links {
+      margin-top:20px;
+    }
+
+    .links a {
+      color:#4A70A9;
+      text-decoration:none;
+      margin:0 6px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .links a:hover {
+      color:#8FABD4;
+      text-decoration:underline;
+    }
+
+    .footer {
+      position:absolute;
+      bottom:20px;
+      text-align:center;
+      width:100%;
+      font-size:0.85em;
+      color:#333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo Above Card -->
+  <div class="logo">AnDe</div>
+
+  <!-- Login Card -->
+  <div class="login-container">
+    <h1>Welcome Back!</h1>
+    <p>Login to access your AnDe learning dashboard</p>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Email address" required />
+    </div>
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Password" required />
+    </div>
+
+    <button class="btn" id="loginBtn">Login</button>
+
+    <div class="links">
+      <a href="#">Forgot Password?</a> |
+      <a href="#">Create Account</a>
+    </div>
+  </div>
+
+  <div class="footer">© 2025 AnDe. All rights reserved.</div>
+
+  <script>
+    document.getElementById("loginBtn").addEventListener("click", function(e){
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if(!email || !password){
+        alert("Please enter email and password.");
+        return;
+      }
+
+      if(email === "admin@ande.ai" && password === "admin123"){
+        localStorage.setItem("loggedIn", "true");
+        alert("✅ Login successful! Redirecting to Home...");
+        window.location.href = "index.html";
+      } else {
+        alert("❌ Invalid credentials. Try again!");
+      }
+    });
+  </script>
+</body>
+</html>
